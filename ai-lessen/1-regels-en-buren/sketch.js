@@ -47,7 +47,7 @@
 // stappen zelf leren van de voorbeelden.
 // -------------------------------------------------------------
 function voorspelRegels(wis, netl) {
-  if (wis > 6) {
+  if (wis / netl >= 1) {
     return N_PROFIEL;
   }
   return M_PROFIEL;
@@ -68,17 +68,17 @@ function voorspelRegels(wis, netl) {
 //   zijn profiel terug. Je zoekt dus de kleinste afstand, net zoals je
 //   het kleinste getal in een lijst zoekt. Gebruik dit raamwerk en vul
 //   de puntjes in:
-//
-//     let kleinsteAfstand = 1000;
-//     let beste = 0;
-//     for (let i = 0; i < trainWIS.length; i++) {
-//       let afstand = ...;        // de afstand tot leerling i
-//       if (...) {                // is leerling i dichterbij dan de beste tot nu toe?
-//         ...                     // onthoud de nieuwe kleinste afstand
-//         ...                     // onthoud het nummer van deze leerling
-//       }
-//     }
-//     return ...;                 // het profiel van de dichtstbijzijnde leerling
+
+     let kleinsteAfstand = 1000;
+     let beste = 0;
+     for (let i = 0; i < trainWIS.length; i++) {
+       let afstand = dist(wis, netl, trainWIS[i], trainNETL[i]);        // de afstand tot leerling i
+       if (afstand < kleinsteAfstand) {                // is leerling i dichterbij dan de beste tot nu toe?
+         kleinsteAfstand = afstand;                     // onthoud de nieuwe kleinste afstand
+         beste = i;                    // onthoud het nummer van deze leerling
+       }
+     }
+    return  trainProfiel[beste];                 // het profiel van de dichtstbijzijnde leerling
 //
 //   Denk na: waarom begint kleinsteAfstand op 1000?
 //   Test: druk op 2. Elk vlakje krijgt de kleur van de dichtstbijzijnde
@@ -120,7 +120,16 @@ function voorspelRegels(wis, netl) {
 let k = 3;
 
 function voorspelKNN(wis, netl) {
-  return N_PROFIEL; // vervang dit door jouw code
+      let kleinsteAfstand = 1000;
+     let beste = 0;
+     for (let i = 0; i < trainWIS.length; i++) {
+       let afstand = dist(wis, netl, trainWIS[i], trainNETL[i]);        // de afstand tot leerling i
+       if (afstand < kleinsteAfstand) {                // is leerling i dichterbij dan de beste tot nu toe?
+         kleinsteAfstand = afstand;                     // onthoud de nieuwe kleinste afstand
+         beste = i;                    // onthoud het nummer van deze leerling
+       }
+     }
+    return  trainProfiel[beste];  
 }
 
 // =============================================================
